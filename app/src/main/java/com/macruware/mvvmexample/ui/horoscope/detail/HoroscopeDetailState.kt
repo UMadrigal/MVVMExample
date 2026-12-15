@@ -1,0 +1,7 @@
+package com.macruware.mvvmexample.ui.horoscope.detail
+
+sealed class HoroscopeDetailState {
+    data object Loading: HoroscopeDetailState()
+    data class Success(val data: String): HoroscopeDetailState()
+    data class Error(val error: String): HoroscopeDetailState()
+}
