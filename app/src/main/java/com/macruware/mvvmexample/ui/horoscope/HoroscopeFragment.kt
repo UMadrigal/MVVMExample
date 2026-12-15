@@ -10,9 +10,12 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.macruware.mvvmexample.databinding.FragmentHoroscopeBinding
 import com.macruware.mvvmexample.domain.model.HoroscopeInfo
+import com.macruware.mvvmexample.domain.model.HoroscopeInfo.*
+import com.macruware.mvvmexample.domain.model.HoroscopeModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -55,8 +58,24 @@ class HoroscopeFragment : Fragment() {
     }
 
     private fun onItemSelected(itemSelected: HoroscopeInfo){
-        // temporal
-        Toast.makeText(requireContext(), getString(itemSelected.name), Toast.LENGTH_SHORT).show()
+        // No se manda el objeto completo, solo se manda un ID o algo con lo que la nueva pantalla pueda realizar una búsqueda y saber qué necesita
+        val selectedType = when(itemSelected){
+            Aquarius -> HoroscopeModel.Aquarius
+            Aries -> HoroscopeModel.Aries
+            Cancer -> HoroscopeModel.Cancer
+            Capricorn -> HoroscopeModel.Capricorn
+            Gemini -> HoroscopeModel.Gemini
+            Leo -> HoroscopeModel.Leo
+            Libra -> HoroscopeModel.Libra
+            Pisces -> HoroscopeModel.Pisces
+            Sagittarius -> HoroscopeModel.Sagittarius
+            Scorpio -> HoroscopeModel.Scorpio
+            Taurus -> HoroscopeModel.Taurus
+            Virgo -> HoroscopeModel.Virgo
+        }
+        findNavController().navigate(
+            HoroscopeFragmentDirections.actionHoroscopeFragmentToHoroscopeDetailActivity(selectedType)
+        )
     }
 
     private fun initUiState(){

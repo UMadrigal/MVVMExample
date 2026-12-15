@@ -11,6 +11,7 @@ constraintlayout = "2.1.4"
 navigation = "2.10.2"
 daggerHilt = "2.60.1"
 ksp = "2.3.14"
+safeargs = "2.10.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -30,4 +31,5 @@ dagger-hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", ve
 android-application = { id = "com.android.application", version.ref = "agp" }
 dagger-hilt-plugin = { id = "com.google.dagger.hilt.android", version.ref = "daggerHilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+safeargs = { id = "androidx.navigation.safeargs.kotlin", version.ref = "safeargs" }
 
