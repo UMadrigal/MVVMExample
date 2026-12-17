@@ -5,5 +5,5 @@ import com.macruware.mvvmexample.domain.model.HoroscopeDetailModel
 
 fun HoroscopeDetailResponse.toDomain() = HoroscopeDetailModel(
     sign = sign,
-    horoscope = horoscope
+    prediction = horoscope
 )

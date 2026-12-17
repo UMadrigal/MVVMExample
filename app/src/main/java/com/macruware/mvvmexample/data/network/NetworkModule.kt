@@ -1,5 +1,7 @@
 package com.macruware.mvvmexample.data.network
 
+import com.macruware.mvvmexample.data.HoroscopeRepositoryImpl
+import com.macruware.mvvmexample.domain.HoroscopeRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,5 +27,10 @@ object NetworkModule {
     @Provides
     fun provideHoroscopeApiService(retrofit: Retrofit): HoroscopeApiService{
         return retrofit.create(HoroscopeApiService::class.java)
+    }
+
+    @Provides
+    fun provideHoroscopeRepository(apiService: HoroscopeApiService): HoroscopeRepository{
+        return HoroscopeRepositoryImpl(apiService)
     }
 }
