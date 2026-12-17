@@ -8,5 +8,7 @@ data class HoroscopeDetailResponse(
     @SerializedName("horoscope")
     val horoscope: String,
     @SerializedName("sign")
-    val sign: String
+    val sign: String,
+    @SerializedName("icon")
+    val icon: String
 )

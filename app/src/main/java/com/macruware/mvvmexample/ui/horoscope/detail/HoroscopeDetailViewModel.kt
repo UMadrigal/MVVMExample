@@ -3,6 +3,7 @@ package com.macruware.mvvmexample.ui.horoscope.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.macruware.mvvmexample.domain.HoroscopeRepository
+import com.macruware.mvvmexample.domain.model.HoroscopeModel
 import com.macruware.mvvmexample.domain.usecases.GetHoroscopeDetailUseCase
 import com.macruware.mvvmexample.ui.horoscope.detail.HoroscopeDetailState.*
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,7 +30,7 @@ class HoroscopeDetailViewModel @Inject constructor(
                 getHoroscopeDetailUseCase(sign)
             }
             if (result != null){
-                _state.value = Success(result.prediction, result.sign)
+                _state.value = Success(result.prediction, result.sign, result.image)
             } else {
                 _state.value = Error("Ha ocurrido un error")
             }
@@ -43,7 +44,7 @@ class HoroscopeDetailViewModel @Inject constructor(
                 repository.getHoroscopeDetail(sign)
             }
             if (result != null){
-                _state.value = Success(result.prediction, result.sign)
+                _state.value = Success(result.prediction, result.sign, result.image)
             } else {
                 _state.value = Error("Ha ocurrido un error")
             }
