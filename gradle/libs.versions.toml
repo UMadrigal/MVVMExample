@@ -14,6 +14,7 @@ ksp = "2.3.14"
 safeargs = "2.10.2"
 retrofit = "3.0.0"
 glide = "4.16.0"
+okHttpProfiler = "1.1.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -31,6 +32,7 @@ dagger-hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", ve
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
+okHttpProfiler = { group = "io.nerdythings", name = "okhttp-profiler", version.ref = "okHttpProfiler" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
