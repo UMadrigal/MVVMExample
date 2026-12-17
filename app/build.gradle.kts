@@ -48,6 +48,8 @@ dependencies {
     implementation(libs.androidx.navigation.ui)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
 
     implementation(libs.dagger.hilt)
     ksp(libs.dagger.hilt.compiler)
