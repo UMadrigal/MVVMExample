@@ -14,14 +14,19 @@ import androidx.core.animation.doOnEnd
 import androidx.core.view.isVisible
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentLuckBinding
+import com.macruware.mvvmexample.ui.luck.providers.RandomCardProvider
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Random
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class LuckFragment : Fragment() {
 
     private var _binding: FragmentLuckBinding? = null
     private val binding get() = _binding!!
+
+    @Inject
+    lateinit var randomCardProvider: RandomCardProvider
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -38,7 +43,17 @@ class LuckFragment : Fragment() {
 
     private fun initUI() {
         binding.sivRoulette.isClickable = true
+        preparePrediction()
         initListeners()
+    }
+
+    private fun preparePrediction() {
+        val currentLuck = randomCardProvider.getLucky()
+        currentLuck?.let {luck ->
+            val currentPrediction = getString(luck.text)
+            binding.tvLucky.text = currentPrediction
+            binding.sivLuckyCard.setImageResource(luck.image)
+        }
     }
 
     private fun initListeners() = with(binding) {
