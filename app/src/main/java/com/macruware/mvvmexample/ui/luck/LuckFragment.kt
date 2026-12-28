@@ -46,7 +46,7 @@ class LuckFragment : Fragment() {
     }
 
     private fun initUI() {
-        binding.sivRoulette.isClickable = true
+        binding.sivRoulette.isEnabled = true
         preparePrediction()
         initListeners()
     }
@@ -74,20 +74,14 @@ class LuckFragment : Fragment() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun initListeners() = with(binding) {
-        sivRoulette.setOnTouchListener(object: OnSwipeTouchListener(requireContext()) {
-            override fun onSwipeRight() {
-                sivRoulette.isClickable = false
-                spinRoulette()
-            }
-
-            override fun onSwipeLeft() {
-                sivRoulette.isClickable = false
-                spinRoulette()
-            }
+        sivRoulette.setOnTouchListener(object : OnSwipeTouchListener(requireContext()) {
+            override fun onSwipeRight() = spinRoulette()
+            override fun onSwipeLeft() = spinRoulette()
         })
     }
 
     private fun spinRoulette() {
+        binding.sivRoulette.isEnabled = false
         val random = Random()
         val degrees = random.nextInt(1440) + 360
 
