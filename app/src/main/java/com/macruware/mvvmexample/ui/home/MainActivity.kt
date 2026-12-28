@@ -8,7 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.get
 import androidx.core.view.size
 import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.navOptions
 import androidx.navigation.ui.setupWithNavController
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.ActivityMainBinding
@@ -43,6 +45,17 @@ class MainActivity : AppCompatActivity() {
             animateNavIcons(destination.id)
         }
         binding.bottomNavView.setupWithNavController(navController)
+        // Reemplaza el listener de setupWithNavController para navegar sin su fundido, que atenuaba la toolbar.
+        // Cada fragment anima solo su contenido con fadeIn()
+        binding.bottomNavView.setOnItemSelectedListener { item ->
+            val options = navOptions {
+                launchSingleTop = true
+                restoreState = true
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            }
+            navController.navigate(item.itemId, null, options)
+            true
+        }
     }
 
     private fun animateNavIcons(selectedId: Int) {
