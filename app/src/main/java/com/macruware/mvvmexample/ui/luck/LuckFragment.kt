@@ -1,6 +1,7 @@
 package com.macruware.mvvmexample.ui.luck
 
 import android.animation.ObjectAnimator
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -15,6 +16,7 @@ import androidx.core.animation.doOnEnd
 import androidx.core.view.isVisible
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentLuckBinding
+import com.macruware.mvvmexample.ui.core.listeners.OnSwipeTouchListener
 import com.macruware.mvvmexample.ui.luck.providers.RandomCardProvider
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Random
@@ -25,6 +27,7 @@ class LuckFragment : Fragment() {
 
     private var _binding: FragmentLuckBinding? = null
     private val binding get() = _binding!!
+    private var rouletteAnimator: ObjectAnimator? = null
 
     @Inject
     lateinit var randomCardProvider: RandomCardProvider
@@ -69,23 +72,31 @@ class LuckFragment : Fragment() {
         startActivity(shareIntent)
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun initListeners() = with(binding) {
-        sivRoulette.setOnClickListener {
-            sivRoulette.isClickable = false
-            spinRoulette()
-        }
+        sivRoulette.setOnTouchListener(object: OnSwipeTouchListener(requireContext()) {
+            override fun onSwipeRight() {
+                sivRoulette.isClickable = false
+                spinRoulette()
+            }
+
+            override fun onSwipeLeft() {
+                sivRoulette.isClickable = false
+                spinRoulette()
+            }
+        })
     }
 
     private fun spinRoulette() {
         val random = Random()
         val degrees = random.nextInt(1440) + 360
 
-        val animator =
+        rouletteAnimator =
             ObjectAnimator.ofFloat(binding.sivRoulette, View.ROTATION, 0f, degrees.toFloat())
-        animator.duration = 2000
-        animator.interpolator = DecelerateInterpolator()
-        animator.doOnEnd { slideCard() }
-        animator.start()
+        rouletteAnimator?.duration = 2000
+        rouletteAnimator?.interpolator = DecelerateInterpolator()
+        rouletteAnimator?.doOnEnd { slideCard() }
+        rouletteAnimator?.start()
     }
 
     private fun slideCard() {
@@ -147,6 +158,13 @@ class LuckFragment : Fragment() {
         binding.containerPreview.startAnimation(disappearAnimation)
         binding.containerPrediction.startAnimation(appearAnimation)
 
+    }
+
+    override fun onDestroyView() {
+        rouletteAnimator?.removeAllListeners()
+        rouletteAnimator?.cancel()
+        rouletteAnimator = null
+        super.onDestroyView()
     }
 
 }
