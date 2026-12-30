@@ -5,50 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/primaryDark"
     tools:context=".ui.home.MainActivity">
-
-    <!--Ejemplo de toolbar custom que incluye dos íconos que también se podrían usar como botones de acción,
-    y un texto a modo de título, es posible agregar más íconos-->
-    <LinearLayout
-        android:id="@+id/toolbar"
-        android:layout_width="0dp"
-        android:layout_height="?attr/actionBarSize"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:gravity="center"
-        android:background="@color/primaryDark"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <com.google.android.material.imageview.ShapeableImageView
-            tools:id="@+id/btnMenu"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            app:tint="@color/secondary"
-            android:src="@drawable/ic_horoscope"/>
-
-        <com.google.android.material.textview.MaterialTextView
-            tools:id="@+id/toolbarTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="8dp"
-            android:fontFamily="@font/dancing"
-            android:gravity="center"
-            android:text="@string/app_name"
-            android:textSize="18sp"
-            android:textColor="@color/secondary"
-            android:textStyle="bold"/>
-
-        <com.google.android.material.imageview.ShapeableImageView
-            tools:id="@+id/btnAction"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            app:tint="@color/accent"
-            android:src="@drawable/ic_cards"/>
-
-    </LinearLayout>
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainerView"
@@ -57,7 +15,7 @@
         android:layout_height="0dp"
         app:defaultNavHost="true"
         app:navGraph="@navigation/main_graph"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNavView"/>

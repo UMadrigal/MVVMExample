@@ -16,6 +16,7 @@ import com.macruware.mvvmexample.databinding.FragmentHoroscopeBinding
 import com.macruware.mvvmexample.domain.model.HoroscopeInfo
 import com.macruware.mvvmexample.domain.model.HoroscopeInfo.*
 import com.macruware.mvvmexample.domain.model.HoroscopeModel
+import com.macruware.mvvmexample.ui.core.extensions.fadeIn
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -45,6 +46,7 @@ class HoroscopeFragment : Fragment() {
     private fun initUi(){
         initHoroscopeList()
         initUiState()
+        binding.rvHoroscope.fadeIn()
     }
 
     private fun initHoroscopeList() {

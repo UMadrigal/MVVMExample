@@ -16,6 +16,7 @@ import androidx.core.animation.doOnEnd
 import androidx.core.view.isVisible
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentLuckBinding
+import com.macruware.mvvmexample.ui.core.extensions.fadeIn
 import com.macruware.mvvmexample.ui.core.listeners.OnSwipeTouchListener
 import com.macruware.mvvmexample.ui.luck.providers.RandomCardProvider
 import dagger.hilt.android.AndroidEntryPoint
@@ -49,6 +50,7 @@ class LuckFragment : Fragment() {
         binding.sivRoulette.isEnabled = true
         preparePrediction()
         initListeners()
+        binding.containerPreview.fadeIn()
     }
 
     private fun preparePrediction() {
