@@ -60,6 +60,9 @@ class HoroscopeFragment : Fragment() {
     }
 
     private fun onItemSelected(itemSelected: HoroscopeInfo){
+        // La animación del ítem puede terminar cuando ya se cambió de pantalla
+        if (!isAdded) return
+
         // No se manda el objeto completo, solo se manda un ID o algo con lo que la nueva pantalla pueda realizar una búsqueda y saber qué necesita
         val selectedType = when(itemSelected){
             Aquarius -> HoroscopeModel.Aquarius
