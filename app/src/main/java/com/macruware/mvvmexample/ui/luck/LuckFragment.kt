@@ -12,7 +12,9 @@ import android.view.animation.AlphaAnimation
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
+import androidx.activity.OnBackPressedCallback
 import androidx.core.animation.doOnEnd
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -35,6 +37,9 @@ class LuckFragment : Fragment() {
     private var rouletteAnimator: ObjectAnimator? = null
 
     private val luckViewModel by viewModels<LuckViewModel>()
+    private val backCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = backToRoulette()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -67,7 +72,11 @@ class LuckFragment : Fragment() {
     private fun render(state: LuckState) = with(binding) {
         val isPrediction = state is LuckState.Prediction
         containerPreview.isVisible = !isPrediction
-        containerPrediction.isVisible = isPrediction
+        // INVISIBLE y no GONE: su fundido empieza antes del cambio de estado y ya debe tener tamaño
+        containerPrediction.isInvisible = !isPrediction
+        toolbar.btnBack.isVisible = isPrediction
+        toolbar.btnMenu.isVisible = !isPrediction
+        backCallback.isEnabled = isPrediction
         state.card?.let { card -> bindCard(card) }
     }
 
@@ -76,6 +85,15 @@ class LuckFragment : Fragment() {
         tvLucky.text = prediction
         sivLuckyCard.setImageResource(card.image)
         tvShare.setOnClickListener { shareResult(prediction) }
+    }
+
+    private fun backToRoulette() = with(binding) {
+        containerPrediction.clearAnimation()
+        sivReverse.isInvisible = true
+        sivRoulette.rotation = 0f
+        sivRoulette.isEnabled = true
+        luckViewModel.backToRoulette()
+        containerPreview.fadeIn()
     }
 
     private fun shareResult(prediction:String) {
@@ -95,6 +113,8 @@ class LuckFragment : Fragment() {
             override fun onSwipeRight() = spinRoulette()
             override fun onSwipeLeft() = spinRoulette()
         })
+        toolbar.btnBack.setOnClickListener { backToRoulette() }
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backCallback)
     }
 
     private fun spinRoulette() {
