@@ -3,53 +3,67 @@
 <!--Ejemplo de toolbar custom que incluye un botón de retroceso oculto, dos íconos que
     también se podrían usar como botones de acción,
     y un texto a modo de título, es posible agregar más elementos-->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="?attr/actionBarSize"
     android:background="@color/primaryDark"
-    android:gravity="center"
-    android:orientation="horizontal"
     android:paddingHorizontal="16dp">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/btnBack"
         android:layout_width="32dp"
         android:layout_height="32dp"
-        android:layout_marginEnd="8dp"
         android:contentDescription="@string/back"
         android:padding="4dp"
         android:src="@drawable/ic_back"
         android:visibility="gone"
-        tools:visibility="visible"
-        app:tint="@color/secondary" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/secondary"
+        tools:visibility="visible" />
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/btnMenu"
         android:layout_width="32dp"
         android:layout_height="32dp"
+        android:layout_marginStart="8dp"
         android:src="@drawable/ic_horoscope"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginStart="0dp"
         app:tint="@color/secondary" />
 
+    <!--80dp = 2 íconos de 32dp + 2 separaciones de 8dp. Sumar 40dp por cada ícono extra en un lado-->
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/toolbarTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="8dp"
-        android:layout_weight="1"
+        android:layout_marginHorizontal="80dp"
+        android:ellipsize="end"
         android:fontFamily="@font/dancing"
         android:gravity="center"
+        android:maxLines="1"
         android:text="@string/app_name"
         android:textColor="@color/secondary"
         android:textSize="18sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/btnAction"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:src="@drawable/ic_cards"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:tint="@color/accent" />
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
