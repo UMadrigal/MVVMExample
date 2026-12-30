@@ -12,16 +12,23 @@ import android.view.animation.AlphaAnimation
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.view.animation.DecelerateInterpolator
+import androidx.activity.OnBackPressedCallback
 import androidx.core.animation.doOnEnd
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentLuckBinding
 import com.macruware.mvvmexample.ui.core.extensions.fadeIn
+import com.macruware.mvvmexample.ui.core.extensions.setVisibleAnimated
 import com.macruware.mvvmexample.ui.core.listeners.OnSwipeTouchListener
-import com.macruware.mvvmexample.ui.luck.providers.RandomCardProvider
+import com.macruware.mvvmexample.ui.luck.model.LuckyModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.util.Random
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class LuckFragment : Fragment() {
@@ -30,8 +37,10 @@ class LuckFragment : Fragment() {
     private val binding get() = _binding!!
     private var rouletteAnimator: ObjectAnimator? = null
 
-    @Inject
-    lateinit var randomCardProvider: RandomCardProvider
+    private val luckViewModel by viewModels<LuckViewModel>()
+    private val backCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = backToRoulette()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -48,19 +57,43 @@ class LuckFragment : Fragment() {
 
     private fun initUI() {
         binding.sivRoulette.isEnabled = true
-        preparePrediction()
         initListeners()
+        initUIState()
         binding.containerPreview.fadeIn()
     }
 
-    private fun preparePrediction() {
-        val currentLuck = randomCardProvider.getLucky()
-        currentLuck?.let {luck ->
-            val currentPrediction = getString(luck.text)
-            binding.tvLucky.text = currentPrediction
-            binding.sivLuckyCard.setImageResource(luck.image)
-            binding.tvShare.setOnClickListener { shareResult(currentPrediction) }
+    private fun initUIState() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                luckViewModel.state.collect { state -> render(state) }
+            }
         }
+    }
+
+    private fun render(state: LuckState) = with(binding) {
+        val isPrediction = state is LuckState.Prediction
+        containerPreview.isVisible = !isPrediction
+        // INVISIBLE y no GONE: su fundido empieza antes del cambio de estado y ya debe tener tamaño
+        containerPrediction.isInvisible = !isPrediction
+        toolbar.btnBack.setVisibleAnimated(isPrediction)
+        backCallback.isEnabled = isPrediction
+        state.card?.let { card -> bindCard(card) }
+    }
+
+    private fun bindCard(card: LuckyModel) = with(binding) {
+        val prediction = getString(card.text)
+        tvLucky.text = prediction
+        sivLuckyCard.setImageResource(card.image)
+        tvShare.setOnClickListener { shareResult(prediction) }
+    }
+
+    private fun backToRoulette() = with(binding) {
+        containerPrediction.clearAnimation()
+        sivReverse.isInvisible = true
+        sivRoulette.rotation = 0f
+        sivRoulette.isEnabled = true
+        luckViewModel.backToRoulette()
+        containerPreview.fadeIn()
     }
 
     private fun shareResult(prediction:String) {
@@ -80,6 +113,8 @@ class LuckFragment : Fragment() {
             override fun onSwipeRight() = spinRoulette()
             override fun onSwipeLeft() = spinRoulette()
         })
+        toolbar.btnBack.setOnClickListener { backToRoulette() }
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backCallback)
     }
 
     private fun spinRoulette() {
@@ -143,8 +178,7 @@ class LuckFragment : Fragment() {
             override fun onAnimationStart(p0: Animation?) {}
 
             override fun onAnimationEnd(p0: Animation?) {
-                binding.containerPreview.isVisible = false
-                binding.containerPrediction.isVisible = true
+                luckViewModel.showPrediction()
             }
 
             override fun onAnimationRepeat(p0: Animation?) {}
