@@ -23,6 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentLuckBinding
 import com.macruware.mvvmexample.ui.core.extensions.fadeIn
+import com.macruware.mvvmexample.ui.core.extensions.setVisibleAnimated
 import com.macruware.mvvmexample.ui.core.listeners.OnSwipeTouchListener
 import com.macruware.mvvmexample.ui.luck.model.LuckyModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -74,8 +75,7 @@ class LuckFragment : Fragment() {
         containerPreview.isVisible = !isPrediction
         // INVISIBLE y no GONE: su fundido empieza antes del cambio de estado y ya debe tener tamaño
         containerPrediction.isInvisible = !isPrediction
-        toolbar.btnBack.isVisible = isPrediction
-        toolbar.btnMenu.isVisible = !isPrediction
+        toolbar.btnBack.setVisibleAnimated(isPrediction)
         backCallback.isEnabled = isPrediction
         state.card?.let { card -> bindCard(card) }
     }
