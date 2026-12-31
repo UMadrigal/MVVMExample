@@ -58,6 +58,11 @@ dependencies {
     implementation(libs.glide)
     implementation(libs.okHttpProfiler)
 
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+
     implementation(libs.dagger.hilt)
     ksp(libs.dagger.hilt.compiler)
 

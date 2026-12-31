@@ -12,6 +12,7 @@ captures/
 # Archivos locales
 local.properties
 .DS_Store
+.github/copilot-instructions.md
 
 # Secretos y firma de la app
 *.jks
