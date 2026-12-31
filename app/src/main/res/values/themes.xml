@@ -4,7 +4,18 @@
         <!-- Customize your light theme here. -->
         <item name="android:statusBarColor">@color/primaryDark</item>
         <item name="android:navigationBarColor">@color/primaryDark</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MVVMExample.Dialog</item>
     </style>
 
     <style name="Theme.MVVMExample" parent="Base.Theme.MVVMExample" />
+
+    <!-- Branding de todos los dialogs creados con MaterialAlertDialogBuilder -->
+    <style name="ThemeOverlay.MVVMExample.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/primary</item>
+        <item name="colorSurfaceContainerHigh">@color/primary</item>
+        <item name="colorOnSurface">@color/accent</item>
+        <item name="colorOnSurfaceVariant">@color/accent</item>
+        <item name="colorPrimary">@color/secondary</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/DialogTitle</item>
+    </style>
 </resources>

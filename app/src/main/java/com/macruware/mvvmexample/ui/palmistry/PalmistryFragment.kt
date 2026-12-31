@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentPalmistryBinding
+import com.macruware.mvvmexample.ui.core.permissions.PermissionSettingsDialog
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -18,14 +19,19 @@ class PalmistryFragment : Fragment() {
 
     companion object {
         private const val CAMERA_PERMISSION = android.Manifest.permission.CAMERA
+        private const val KEY_REQUESTING_PERMISSION = "requesting_permission"
     }
 
     private var _binding: FragmentPalmistryBinding? = null
     private val binding get() = _binding!!
 
+    // Evita pedir el permiso otra vez si la pantalla gira con el dialog de Android abierto
+    private var isRequestingPermission = false
+
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ){ isGranted ->
+        isRequestingPermission = false
         if (isGranted) {
             // startCamera()
         } else if (shouldShowRequestPermissionRationale(CAMERA_PERMISSION)) {
@@ -34,8 +40,17 @@ class PalmistryFragment : Fragment() {
                 getString(R.string.accept_camera_permission_to_continue), Toast.LENGTH_SHORT).show()
         } else {
             // Negado permanentemente
-//            showSettingsDialog()
+            PermissionSettingsDialog.show(
+                childFragmentManager,
+                getString(R.string.camera_permission_message)
+            )
         }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        isRequestingPermission =
+            savedInstanceState?.getBoolean(KEY_REQUESTING_PERMISSION) ?: false
     }
 
     override fun onCreateView(
@@ -46,18 +61,21 @@ class PalmistryFragment : Fragment() {
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        if (!checkCameraPermission()) {
-            requestPermissionLauncher.launch(CAMERA_PERMISSION)
-        }
-    }
-
     override fun onStart() {
         super.onStart()
         if (checkCameraPermission()) {
             // startCamera()
+        } else {
+            requestCameraPermission()
         }
+    }
+
+    // Android decide si muestra su dialog. Si el permiso está negado permanentemente no lo muestra
+    // y responde de inmediato al launcher
+    private fun requestCameraPermission() {
+        if (isRequestingPermission) return
+        isRequestingPermission = true
+        requestPermissionLauncher.launch(CAMERA_PERMISSION)
     }
 
     private fun checkCameraPermission(): Boolean {
@@ -65,6 +83,11 @@ class PalmistryFragment : Fragment() {
             requireContext(),
             CAMERA_PERMISSION
         ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_REQUESTING_PERMISSION, isRequestingPermission)
     }
 
     override fun onDestroyView() {

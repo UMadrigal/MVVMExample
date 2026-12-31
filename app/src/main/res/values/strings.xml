@@ -4,6 +4,12 @@
     <string name="back">Back</string>
     <string name="accept_camera_permission_to_continue">Accept camera permission to continue.</string>
 
+    <!--    Permissions-->
+    <string name="permission_required">Permission required</string>
+    <string name="go_to_settings">Go to settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="camera_permission_message">We need the camera to read your palm. You can enable it in the app settings.</string>
+
     <string name="horoscope">Horoscope</string>
     <string name="palmistry">Palmistry</string>
     <string name="luck">Luck</string>
