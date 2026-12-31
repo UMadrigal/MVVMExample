@@ -8,6 +8,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import com.macruware.mvvmexample.R
 import com.macruware.mvvmexample.databinding.FragmentPalmistryBinding
@@ -33,7 +36,7 @@ class PalmistryFragment : Fragment() {
     ){ isGranted ->
         isRequestingPermission = false
         if (isGranted) {
-            // startCamera()
+            startCamera()
         } else if (shouldShowRequestPermissionRationale(CAMERA_PERMISSION)) {
             // Negado, pero se puede volver a pedir
             Toast.makeText(requireContext(),
@@ -64,10 +67,31 @@ class PalmistryFragment : Fragment() {
     override fun onStart() {
         super.onStart()
         if (checkCameraPermission()) {
-            // startCamera()
+            startCamera()
         } else {
             requestCameraPermission()
         }
+    }
+
+    private fun startCamera(){
+        val cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext())
+        cameraProviderFuture.addListener({
+            val cameraProvider = cameraProviderFuture.get()
+            val preview = Preview.Builder()
+                .build()
+                .also {
+                    it.surfaceProvider = binding.viewFinder.surfaceProvider
+                }
+            val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
+
+            try {
+                cameraProvider.unbindAll()
+                cameraProvider.bindToLifecycle(this, cameraSelector, preview)
+            } catch (e: Exception){
+                Toast.makeText(requireContext(),
+                    getString(R.string.generic_error), Toast.LENGTH_SHORT).show()
+            }
+        }, ContextCompat.getMainExecutor(requireContext()))
     }
 
     // Android decide si muestra su dialog. Si el permiso está negado permanentemente no lo muestra
